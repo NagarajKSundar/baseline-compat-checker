@@ -1,0 +1,94 @@
+{
+  "name": "baseline-compat-checker",
+  "displayName": "Baseline Compatibility Checker",
+  "description": "Highlights web platform features (CSS, HTML, JS APIs) not yet in Baseline.",
+  "version": "0.0.1",
+  "publisher": "your-publisher-id",
+  "engines": {
+    "vscode": "^1.88.0"
+  },
+  "categories": ["Linters"],
+  "icon": "icon.png",
+  "keywords": ["baseline", "compatibility", "web", "mdn", "css", "html", "javascript"],
+  "activationEvents": [
+    "onStartupFinished",
+    "onLanguage:css",
+    "onLanguage:scss",
+    "onLanguage:less",
+    "onLanguage:html",
+    "onLanguage:javascript",
+    "onLanguage:javascriptreact",
+    "onLanguage:typescript",
+    "onLanguage:typescriptreact"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "baselineChecker.refreshDataset",
+        "title": "Baseline: Refresh Dataset"
+      },
+      {
+        "command": "baselineChecker.toggle",
+        "title": "Baseline: Toggle Checker"
+      }
+    ],
+    "configuration": {
+      "title": "Baseline Compatibility Checker",
+      "properties": {
+        "baselineChecker.enable": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable Baseline compatibility diagnostics."
+        },
+        "baselineChecker.minYear": {
+          "type": "number",
+          "default": 2024,
+          "description": "Minimum Baseline year considered acceptable."
+        },
+        "baselineChecker.severity": {
+          "type": "string",
+          "enum": ["warning", "information", "hint", "error"],
+          "default": "warning",
+          "description": "Severity used for non-baseline features."
+        },
+        "baselineChecker.ignoreList": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": [],
+          "description": "List of feature identifiers to ignore."
+        },
+        "baselineChecker.autoUpdateDataset": {
+          "type": "boolean",
+          "default": true,
+          "description": "Periodically check for a newer dataset (remote)."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "watch": "tsc -p . -w",
+    "test": "npm run compile && mocha --ui bdd \"out/test/**/*.js\"",
+    "lint": "eslint . --ext .ts",
+    "lint:fix": "eslint . --ext .ts --fix",
+  "benchmark": "npm run compile && node out/src/scripts/benchmark.js",
+    "package": "vsce package"
+  },
+  "dependencies": {
+    "web-features": "^0.9.0",
+    "postcss": "^8.4.38"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/mocha": "^10.0.0",
+    "@types/vscode": "^1.88.0",
+    "mocha": "^10.0.0",
+    "typescript": "^5.4.0",
+    "vsce": "^2.15.0",
+    "vscode-test": "^1.6.1",
+  "eslint": "^8.56.0",
+    "@typescript-eslint/parser": "^7.0.0",
+    "@typescript-eslint/eslint-plugin": "^7.0.0"
+  }
+}

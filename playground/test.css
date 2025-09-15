@@ -1,0 +1,69 @@
+/* --------- Section A: Likely already in Baseline (should be NO diagnostics) --------- */
+:root {
+  display: flex;
+  gap: 1rem;
+  /* widely adopted properties */
+  aspect-ratio: 16 / 9;
+  inset: 0;
+  scroll-behavior: smooth;
+}
+
+/* --------- Section B: Features that may be FUTURE or recently added (expect diagnostics with minYear <= current baseline) --------- */
+/* Scroll-driven animations related */
+:root {
+  scroll-timeline-name: main-timeline;
+  scroll-timeline-axis: block;
+}
+
+/* Linking animation to scroll */
+.hero {
+  animation-timeline: main-timeline;
+  animation-composition: replace;
+}
+
+/* View timeline (newer draft features, may or may not appear depending on dataset version) */
+.section {
+  view-timeline-name: section-timeline;
+  view-timeline-axis: inline;
+}
+
+/* Visual effects (depending on dataset year these might pass or flag if you set a higher minYear) */
+.card {
+  backdrop-filter: blur(8px);
+  background: linear-gradient(to top, rgba(0,0,0,.6), rgba(0,0,0,0));
+}
+
+/* --------- Section C: Unknown / fabricated property (should flag; shows “NOT in Baseline” & unknown) --------- */
+.widget {
+  experimental-prop: 1;
+}
+
+/* --------- Section D: Suppression tokens demo --------- */
+
+/* baseline-ignore
+   Entire next diagnostic for this block's FIRST flagged line is suppressed */
+.suppressed-block {
+  animation-composition: add; /* would normally flag if future, but suppressed */
+  animation-timeline: another-timeline; /* Only first flagged line suppressed; others should still flag */
+}
+
+/* baseline-ignore-next-line */
+.ignore-next-test {
+  animation-composition: add;  /* suppressed by previous comment */
+  animation-composition: replace; /* should flag */
+}
+
+/* baseline-ignore-line */ .inline-ignore {
+  animation-composition: accumulate; /* suppressed because comment is same line */
+}
+
+/* --------- Section E: Lines to test Quick Fix 'Adjust Baseline Year' --------- */
+.future-tune {
+  animation-composition: accumulate;
+  scroll-timeline-name: adjust-me;
+}
+
+/* --------- Section F: Helper to test ignore list (add this property name there and re-save) --------- */
+.ignore-list-demo {
+  animation-composition: replace;
+}
